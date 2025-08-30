@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>LinkedIn Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: rgb(244, 242, 238);
+    }
+
+    /* Navbar */
+    .up {
+      position: fixed;
+      top: 0;
+      width: 100dvw;
+      height: 60px;
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      border-bottom: 1px solid whitesmoke;
+      z-index: 1000;
+    }
+
+    .up-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .upl img {
+      width: 40px;
+      margin-right: 12px;
+      display: flex;
+    }
+
+    .main {
+      background: white;
+      border-radius: 30px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+    }
+
+    .main input {
+      width: 500px;
+      padding: 8px;
+      border-radius: 50px;
+      border: none;
+      outline: none;
+    }
+
+     .upm {
+  display: flex;
+  align-items: center;
+  margin-right: 250px;
+  gap: 30px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  color: rgb(92, 92, 92);
+  cursor: pointer;
+}
+
+.nav-item i {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.nav-item p {
+  margin: 0;
+  font-size: 12px;
+  color: rgb(92, 92, 92);
+}
+
+.nav-item img.profile-pic {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid wheat;
+  margin-bottom: 4px;
+}
+
+
+    .container {
+      display: flex;
+      margin-top: 70px;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    /* Left Sidebar */
+     .left {
+      width: 17%;
+      position: fixed;
+      top: 70px;
+      left: 115px;
+    }
+
+    .left1 {
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      /* padding: 15px; */
+      height: 260px;
+      text-align: justify;
+      overflow: hidden;
+      position: relative;
+    }
+     /* .left1 p {
+      margin: 6px 0;
+    } */
+    
+    .b {
+    
+      height: 85px;
+      width: 100%;
+      background: linear-gradient(120deg, #70b5f9, #c4e0f9);
+      /* position: relative; */
+      /* border-radius: 10px 10px 0 0 ;
+      padding-bottom: 10px;
+      top: 20px;
+    */
+    }
+   
+    .b img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  position: absolute;
+  top: 40px;              
+  left: 50%;
+  transform: translateX(-120%);
+}
+
+
+
+
+    
+     .c {
+  margin-top: 50px; 
+  text-align: start;
+}
+      .c h2 {
+            font-size: 22px;
+            padding-left: 30px;
+            background-color: white;
+            padding-top: 0px;
+            padding-bottom: 2px;
+            color: black;
+            top: 80px;
+        }
+
+        .c h3 {
+            font-size: 13px;
+            padding-left: 30px;
+            background-color: white;
+            color: black;
+        }
+
+        .c h5 {
+            padding: 8px 0 4px 30px;
+            font-size: 14px;
+            background-color: white;
+            color: black;
+        }
+
+        .c h6 {
+            padding-left: 30px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            background-color: white;
+            color: black;
+        }
+
+    .left2{
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      padding: 15px;
+    }
+    .left3{
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      padding: 15px;
+    }
+    .left4 {
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      padding: 15px;
+      height: 100px;
+    } 
+    
+
+    .right {
+      width: 20%;
+      margin-right: 73px;
+      
+    }
+
+    .rights {
+      
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      right: 150px;
+      width: 270px;
+      height: 300px;
+      /* overflow-y: auto;  */
+    }
+
+    .rights h4 {
+      font-size: 15px;
+      margin: 10px 5px;
+    }
+
+    .sticky-ad {
+      right: 190px;
+      width: 270px;
+      position: sticky;
+      top: 70px;
+      background: rgb(254, 254, 254);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .sticky-ad button {
+      width: 250px;
+      background: rgb(254, 254, 254);
+      border: 1px solid rgb(12, 100, 194);
+      color: rgb(12, 100, 194);
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      justify-content: center;
+    }
+
+    .sticky-ad button:hover {
+      background:rgb(12, 100, 194);
+      color: rgb(254, 254, 254);
+    }
+
+    /* Center Feed */
+    .center {
+      width: 45%;
+      margin-left: 25%;
+    }
+
+    .create-post {
+      background:  rgb(254, 254, 254);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .create-post-top {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .create-post-top img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .create-post-top input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 30px;
+      border: 4px solid  whitesmoke;
+      outline: none;
+    }
+
+    .create-post-options {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 10px;
+    }
+
+    .create-post-options button {
+      background: none;
+      border: none;
+      font-size: 14px;
+      color: rgb(68, 61, 61);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .post {
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      padding: 15px;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 650px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .post-header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 10px;
+      border-top: 1px solid whitesmoke;
+      margin-top: 10px;
+    }
+
+    .post-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: #555;
+      display: flex;
+      align-items: center;
+    }
+
+    .post-actions button:hover {
+      color: rgb(37, 30, 126);
+    }
+    .post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: block;   
+    object-fit: cover; 
+}
+
+
+
+  </style>
+</head>
+
+<body>
+ 
+  <div class="up">
+    <div class="up-left">
+      <div class="upl">
+        <img src="12.png" alt="logo">
+      </div>
+      <div class="main">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search">
+      </div>
+    </div>
+   
+    <div class="upm">
+  <div class="nav-item">
+    <i class="fa-solid fa-house"></i>
+    <p>Home</p>
+  </div>
+  <div class="nav-item">
+    <i class="fa-solid fa-user-group"></i>
+    <p>My Network</p>
+  </div>
+  <div class="nav-item">
+    <i class="fa-solid fa-briefcase"></i>
+    <p>Jobs</p>
+  </div>
+  <div class="nav-item">
+    <i class="fa-solid fa-message"></i>
+    <p>Messaging</p>
+  </div>
+  <div class="nav-item">
+    <i class="fa-solid fa-bell"></i>
+    <p>Notifications</p>
+  </div>
+  <div class="nav-item">
+    <img src="zzz.jpg" alt="profile" class="profile-pic">
+    <p>Me</p>
+  </div>
+</div>
+
+  </div>
+
+  
+  <div class="container">
+   
+    <div class="left">
+      <div class="left1">
+        <div class="b">
+          
+           <div class="d">
+            <img src="zzz.jpg" alt="user">
+           </div>
+        </div>
+        <div class="c">
+          <h2>Hazrath Ali Md</h2>
+          <h3>AIML Undergraduate at SNIST</h3>
+          <h5>Documentation lead at...</h5>
+          <h6>Hyderabad, Telangana</h6>
+          <h3>CyberSecurity Club - SNIST</h3>
+        </div>
+      </div> 
+       
+
+      <div class="left2">
+        <p>Profile viewers: 15</p>
+        <p>Post impressions: 9</p>
+      </div>
+      <div class="left3">
+        <p>Grow your connections with premium</p>
+      </div>
+      <div class="left4">
+        <p><i class="fa-solid fa-bookmark"></i> Saved Items</p>
+        <p><i class="fa-solid fa-people-group"></i> Groups</p>
+        <p><i class="fa-solid fa-newspaper"></i> Newsletters</p>
+      </div>
+    </div>
+     
+
+    
+    <div class="center">
+      <div class="create-post">
+        <div class="create-post-top">
+          <img src="zzz.jpg" alt="user">
+          <input type="text" placeholder="Start a post">
+        </div>
+        <div class="create-post-options">
+          <button><i class="fa-solid fa-image"></i> Photo </button>
+          <button><i class="fa-solid fa-video"></i> Video</button>
+          <button><i class="fa-solid fa-file-alt"></i> Article</button>
+        </div>
+      </div>
+
+     
+      <div class="post">
+        <div class="post-header">
+          <img src="zzz.jpg" alt="user">
+          <div>
+            <h4>Hazrath Ali Md</h4>
+            <p>AIML Undergraduate • 2h ago</p>
+          </div>
+        </div>
+        <div class="post-content">
+          <p>Excited to start my journey in Artificial Intelligence and Machine Learning! 🚀</p>
+          <img src="ai.png" alt="post image">
+        </div>
+        <div class="post-actions">
+          <button><i class="fa-regular fa-thumbs-up"></i> Like</button>
+          <button><i class="fa-regular fa-comment"></i> Comment</button>
+          <button><i class="fa-solid fa-repeat"></i> Repost</button>
+          <button><i class="fa-regular fa-paper-plane"></i> Send</button>
+        </div>
+      </div>
+      <div class="post">
+                <div class="post-header">
+                    <img src="csc.jpg" alt="user">
+                    <div>
+                        <h4>CyberSecurity Club</h4>
+                        <p>SNIST • 5h ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Join us for an open session on Cybersecurity Awareness 🔒✨</p>
+                    <img src="cs1.png" alt="event">
+                </div>
+                <div class="post-actions">
+                    <button><i class="fa-regular fa-thumbs-up"></i> Like</button>
+                    <button><i class="fa-regular fa-comment"></i> Comment</button>
+                    <button><i class="fa-solid fa-repeat"></i> Repost</button>
+                    <button><i class="fa-regular fa-paper-plane"></i> Send</button>
+                </div>
+                
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <img src="csc.jpg" alt="user">
+                    <div>
+                        <h4>CyberSecurity Club</h4>
+                        <p>SNIST • 5h ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Hackathon + CTF Workshop | Successfully Completed </p>
+                    <img src="csc2.png" alt="event">
+                </div>
+                <div class="post-actions">
+                    <button><i class="fa-regular fa-thumbs-up"></i> Like</button>
+                    <button><i class="fa-regular fa-comment"></i> Comment</button>
+                    <button><i class="fa-solid fa-repeat"></i> Repost</button>
+                    <button><i class="fa-regular fa-paper-plane"></i> Send</button>
+                </div>
+                
+            </div>
+    </div>
+
+    <div class="right">
+      <div class="rights">
+        <h3>LinkedIn News</h3>
+        <h4>Reliance teams up with Meta, Google</h4>
+        <p>2h ago • 453,931 readers</p>
+        <h4>AI talent crunch widens</h4>
+        <p>5h ago • 430,811 readers</p>
+        <h4>India GDP rising surges</h4>
+        <p>7h ago • 892,075 readers</p>
+        <h4>PE firms bet on SaaS startups</h4>
+         <p>11h ago • 359,295 readers</p>
+        
+        
+
+      </div>
+      <div class="sticky-ad">
+        <h3>Sponsored</h3>
+        <p>Promote your business with our platform and reach more professionals worldwide.</p>
+        <button>Follow</button>
+    </div>
+  </div>
+</body>
+</html>
